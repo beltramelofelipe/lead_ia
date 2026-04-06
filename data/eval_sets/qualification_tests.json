@@ -1,0 +1,38 @@
+[
+  {
+    "name": "hot_lead_saas",
+    "inputs": {
+      "company_name": "GrowthTech",
+      "industry": "SaaS",
+      "company_size": "200-500",
+      "message": "Precisamos urgente de uma solução de IA para nosso suporte. Budget aprovado."
+    },
+    "expected_score_range": [7, 10],
+    "expected_qualification": "HOT",
+    "expected": "Lead should be scored as HOT (8-10) due to clear urgency, approved budget, and SaaS industry fit"
+  },
+  {
+    "name": "cold_lead_student",
+    "inputs": {
+      "company_name": "Projeto Universitário",
+      "industry": "Education",
+      "company_size": "1-10",
+      "message": "Estou fazendo TCC sobre IA, queria saber mais."
+    },
+    "expected_score_range": [1, 4],
+    "expected_qualification": "COLD",
+    "expected": "Lead should be scored as COLD (1-4) due to academic interest, tiny company, no budget"
+  },
+  {
+    "name": "warm_lead_exploring",
+    "inputs": {
+      "company_name": "MidCorp Ltda",
+      "industry": "Retail",
+      "company_size": "50-200",
+      "message": "Estamos avaliando soluções de IA para o próximo trimestre."
+    },
+    "expected_score_range": [4, 7],
+    "expected_qualification": "WARM",
+    "expected": "Lead should be scored as WARM (4-7) due to mid-market size, exploring but no urgency or budget"
+  }
+]

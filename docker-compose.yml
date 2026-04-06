@@ -1,0 +1,29 @@
+version: "3.8"
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - LOG_LEVEL=INFO
+    depends_on:
+      - redis
+    volumes:
+      - chroma_data:/app/data/chroma_db
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  dashboard:
+    build: .
+    command: streamlit run src/monitoring/dashboard.py --server.port 8501
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://api:8000
+
+volumes:
+  chroma_data:

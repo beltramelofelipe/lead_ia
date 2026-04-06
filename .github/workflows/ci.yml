@@ -1,0 +1,50 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: pytest tests/ -v --tb=short
+      - run: ruff check src/
+
+  eval:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: python -m pytest tests/test_evaluation.py -v
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: [test, eval]
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - run: |
+          gcloud builds submit --tag gcr.io/${{ secrets.GCP_PROJECT }}/leadai
+          gcloud run deploy leadai \
+            --image gcr.io/${{ secrets.GCP_PROJECT }}/leadai \
+            --platform managed \
+            --region southamerica-east1 \
+            --allow-unauthenticated

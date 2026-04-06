@@ -1,0 +1,29 @@
+name: score
+version: "1.0"
+template: |
+  You are an expert B2B lead scorer.
+
+  Lead Information:
+  - Company: {company_name}
+  - Industry: {industry}
+  - Size: {company_size}
+  - Message: {message}
+
+  Research Data:
+  {research_data}
+
+  Qualification Criteria (from knowledge base):
+  {rag_context}
+
+  Score this lead from 0-10 and provide structured analysis.
+  Consider:
+  - ICP fit (industry, size, tech maturity)
+  - Budget signals
+  - Urgency and timeline
+  - Pain point clarity
+  - Decision-maker engagement
+model: llama-3.3-70b-versatile
+temperature: 0.0
+metadata:
+  author: Felipe Beltrame
+  description: Structured scoring prompt

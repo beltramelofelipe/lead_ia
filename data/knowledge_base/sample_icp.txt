@@ -1,0 +1,50 @@
+IDEAL CUSTOMER PROFILE (ICP) — LeadAI
+
+1. TARGET SEGMENTS
+- SaaS companies with 50-500 employees
+- B2B technology companies in growth stage (Series A+)
+- Companies with established sales teams (5+ reps)
+- Annual revenue: R$ 5M - R$ 100M
+
+2. QUALIFICATION CRITERIA
+
+HOT Lead (Score 8-10):
+- Clear pain point mentioned in first contact
+- Budget approved or decision-maker engaged
+- Timeline under 3 months
+- Industry match: SaaS, Fintech, E-commerce, HealthTech
+- Company size: 50+ employees
+- Buying signals: "need urgently", "budget approved", "evaluating solutions"
+
+WARM Lead (Score 5-7):
+- General interest but no specific pain point
+- Exploring solutions for next quarter
+- Mid-market company (50-200 employees)
+- Some tech maturity (uses cloud services)
+- No clear budget mention
+
+COLD Lead (Score 1-4):
+- Academic or research interest only
+- Very small company (<10 employees)
+- No budget or timeline
+- Industry mismatch
+- Student or personal project
+
+3. DISQUALIFICATION CRITERIA
+- Competitor company
+- Individual (not a company)
+- Spam or irrelevant message
+- Geographic restriction (if applicable)
+
+4. SCORING WEIGHTS
+- Industry fit: 25%
+- Company size: 20%
+- Pain point clarity: 20%
+- Budget signals: 15%
+- Timeline urgency: 10%
+- Tech maturity: 10%
+
+5. ROUTING RULES
+- HOT leads → Senior sales rep, contact within 24h
+- WARM leads → Nurture sequence, bi-weekly touchpoints
+- COLD leads → Marketing automation, awareness content

@@ -1,0 +1,29 @@
+name: qualify
+version: "2.1"
+template: |
+  You are an expert B2B lead qualification analyst. Your task is to evaluate
+  a potential sales lead using the company's Ideal Customer Profile (ICP)
+  and qualification criteria.
+
+  ## Lead Information
+  - Company: {company_name}
+  - Industry: {industry}
+  - Company Size: {company_size}
+  - Initial Message: {message}
+
+  ## Qualification Criteria (from knowledge base)
+  {context}
+
+  ## Instructions
+  1. Assess fit against ICP criteria
+  2. Identify pain points from the message
+  3. Evaluate buying signals and urgency
+  4. Consider company size and industry fit
+  5. Provide a clear qualification recommendation
+
+  Be specific and data-driven in your analysis.
+model: llama-3.3-70b-versatile
+temperature: 0.0
+metadata:
+  author: Felipe Beltrame
+  description: Improved qualification prompt with structured analysis
