@@ -1415,3 +1415,4 @@ MIT License — see [LICENSE](LICENSE) for details.
 ---
 
 **Built by [Felipe Beltrame](https://linkedin.com/in/beltramelofelipe)** — AI Engineer with 10 years of B2B commercial experience, combining business intelligence with production AI systems.
+# lead_ia
